@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ChevronRight, ChevronDown, Folder, FolderOpen } from 'lucide-react';
+import { ChevronRight, Folder, FolderOpen } from 'lucide-react';
 import { useState } from 'react';
 
 interface SkillCategory {
@@ -68,6 +68,12 @@ const skillsData: SkillCategory[] = [
 
 export default function SkillsSection() {
   const [openCategories, setOpenCategories] = useState<string[]>(['Backend', 'Cloud & DevOps']);
+  const stats = [
+    { label: 'Languages', value: '5+', accent: '#4ec9b0' },
+    { label: 'Frameworks', value: '10+', accent: '#569cd6' },
+    { label: 'Cloud Platforms', value: '3', accent: '#ce9178' },
+    { label: 'Years Experience', value: '5+', accent: '#c586c0' },
+  ];
 
   const toggleCategory = (categoryName: string) => {
     setOpenCategories((prev) =>
@@ -78,22 +84,23 @@ export default function SkillsSection() {
   };
 
   return (
-    <section className="min-h-screen px-8 py-16">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* File Tab */}
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-[#569cd6]">☕</span>
-          <h2 className="text-2xl font-mono text-[#4ec9b0]">Skills.java</h2>
+    <section className="flex min-h-[calc(100vh-120px)] flex-col bg-[var(--vscode-editor)]">
+      {/* Breadcrumb */}
+      <div className="flex h-8 shrink-0 items-center border-b border-[var(--vscode-border)] px-4">
+        <span className="mono-ui text-[12px] text-[var(--vscode-text-muted)]">src / skills /</span>
+        <span className="mono-ui text-[12px] font-medium text-[var(--vscode-text)]">Skills.java</span>
+      </div>
+      <div className="flex-1 overflow-auto px-4 py-6 sm:px-8">
+      <div className="section-wrap">
+        <div className="section-intro">
+          <span className="eyebrow">Capabilities</span>
+          <h2 className="text-[28px] font-bold tracking-tight text-white" style={{ fontFamily: "'Inter', sans-serif" }}>Skills</h2>
+          <p className="mt-1 text-[13px] leading-6 text-[var(--vscode-text-muted)]">Depth where it matters, breadth where it helps.</p>
         </div>
 
         {/* Skills Explorer */}
-        <div className="bg-[#1e1e1e] rounded-lg border border-[#3e3e42] overflow-hidden">
-          <div className="p-8">
+        <div className="editor-surface overflow-hidden rounded-[6px]">
+          <div className="p-5 sm:p-8">
             <div className="mb-6">
               <span className="text-[#6a9955]">// My technical skill set</span>
             </div>
@@ -110,7 +117,7 @@ export default function SkillsSection() {
                   {/* Category Header */}
                   <button
                     onClick={() => toggleCategory(category.name)}
-                    className="w-full flex items-center gap-2 py-2 px-3 hover:bg-[#2a2d2e] rounded group transition-all duration-200"
+                    className="flex w-full items-center gap-2 rounded-xl border border-transparent px-3 py-3 transition-all duration-200 hover:border-white/8 hover:bg-white/[0.04]"
                   >
                     <motion.div
                       animate={{ rotate: isOpen ? 90 : 0 }}
@@ -147,7 +154,7 @@ export default function SkillsSection() {
                           <span className="font-mono text-sm text-[#9cdcfe] w-40 group-hover/skill:text-[#4ec9b0] transition-colors">
                             {skill.name}
                           </span>
-                          <div className="flex-1 h-2 bg-[#2d2d2d] rounded-full overflow-hidden border border-[#3e3e42]">
+                          <div className="h-2 flex-1 overflow-hidden rounded-full border border-[#3e3e42] bg-[#2d2d2d]">
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${skill.level}%` }}
@@ -187,27 +194,21 @@ export default function SkillsSection() {
         </div>
 
         {/* Summary Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-          {[
-            { label: 'Languages', value: '5+', color: 'from-[#4ec9b0] to-[#007acc]' },
-            { label: 'Frameworks', value: '10+', color: 'from-[#569cd6] to-[#c586c0]' },
-            { label: 'Cloud Platforms', value: '3', color: 'from-[#dcdcaa] to-[#ce9178]' },
-            { label: 'Years Experience', value: '5+', color: 'from-[#c586c0] to-[#569cd6]' },
-          ].map((stat, index) => (
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ scale: 1.05, y: -5 }}
-              className="bg-gradient-to-br from-[#2d2d2d] to-[#1e1e1e] border border-[#3e3e42] rounded-lg p-4 text-center relative overflow-hidden group cursor-default"
+              className="relative cursor-default overflow-hidden rounded-[6px] border border-[var(--vscode-border)] bg-[var(--vscode-sidebar)] p-4 text-center"
             >
-              <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-300" style={{
-                backgroundImage: `linear-gradient(135deg, ${stat.color.split(' ')[0].replace('from-', '')}, ${stat.color.split(' ')[1].replace('to-', '')})`
-              }} />
+              <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: `linear-gradient(135deg, ${stat.accent}24, transparent 60%)` }} />
               <motion.div 
-                className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}
+                className="text-3xl font-bold text-white"
                 whileHover={{ scale: 1.1 }}
+                style={{ color: stat.accent }}
               >
                 {stat.value}
               </motion.div>
@@ -215,7 +216,8 @@ export default function SkillsSection() {
             </motion.div>
           ))}
         </div>
-      </motion.div>
+      </div>
+      </div>
     </section>
   );
 }

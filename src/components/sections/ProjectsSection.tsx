@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink, GitBranch, Star } from "lucide-react";
 
 const projects = [
   {
@@ -10,6 +10,7 @@ const projects = [
     description: "Full-stack e-commerce solution with real-time inventory management, payment processing, and admin dashboard.",
     tech: ["React", "Node.js", "MongoDB", "Stripe"],
     stars: 128,
+    branch: "main",
     link: "https://github.com",
   },
   {
@@ -18,6 +19,7 @@ const projects = [
     description: "Real-time chat application with AI-powered message suggestions and sentiment analysis.",
     tech: ["Next.js", "OpenAI", "Socket.io", "PostgreSQL"],
     stars: 95,
+    branch: "feature/ai-chat",
     link: "https://github.com",
   },
   {
@@ -26,6 +28,7 @@ const projects = [
     description: "Collaborative project management tool with Kanban boards, time tracking, and team analytics.",
     tech: ["TypeScript", "React", "Firebase", "Tailwind"],
     stars: 203,
+    branch: "release/v2",
     link: "https://github.com",
   },
   {
@@ -34,6 +37,7 @@ const projects = [
     description: "Monitoring dashboard for CI/CD pipelines with real-time deployment tracking and alerts.",
     tech: ["Vue.js", "Python", "Docker", "Kubernetes"],
     stars: 156,
+    branch: "ops/dashboard",
     link: "https://github.com",
   },
   {
@@ -42,6 +46,7 @@ const projects = [
     description: "Beautiful weather application with location-based forecasts, historical data, and interactive maps.",
     tech: ["React Native", "Redux", "OpenWeather API"],
     stars: 89,
+    branch: "mobile/app",
     link: "https://github.com",
   },
   {
@@ -50,33 +55,35 @@ const projects = [
     description: "VS Code extension for managing and sharing code snippets with syntax highlighting and search.",
     tech: ["TypeScript", "VS Code API", "SQLite"],
     stars: 312,
+    branch: "ext/snippets",
     link: "https://github.com",
   },
 ];
 
 export default function ProjectsSection() {
   return (
-    <section className="min-h-screen py-20 px-4 bg-[#1e1e1e] relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
+    <section className="flex min-h-[calc(100vh-120px)] flex-col bg-[var(--vscode-editor)]">
+      {/* Breadcrumb */}
+      <div className="flex h-8 shrink-0 items-center gap-1 border-b border-[var(--vscode-border)] px-4">
+        <span className="mono-ui text-[12px] text-[var(--vscode-text-muted)]">src / projects /</span>
+        <span className="mono-ui text-[12px] font-medium text-[var(--vscode-text)]">projects.yaml</span>
+      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="flex-1 overflow-auto px-4 py-6 sm:px-8 sm:py-8">
+      <div className="section-wrap">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-6"
         >
-          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            Featured Projects
-          </h2>
-          <p className="text-gray-400 text-lg">
-            Some of my recent work and open-source contributions
-          </p>
+          <div className="mono-ui mb-1 text-[10px] uppercase tracking-widest text-[var(--vscode-text-muted)]">// featured repositories</div>
+          <h2 className="text-[28px] font-bold tracking-tight text-white" style={{ fontFamily: "'Inter', sans-serif" }}>Projects</h2>
+          <p className="mt-2 text-[14px] leading-6 text-[var(--vscode-text-muted)]">Backend systems, full-stack apps, and dev tooling — all production-minded.</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -85,18 +92,22 @@ export default function ProjectsSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ scale: 1.03 }}
-              className="relative group"
+              className="relative group h-full"
             >
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg p-6 border border-gray-700 h-full flex flex-col relative overflow-hidden">
+              <div className="relative flex h-full flex-col overflow-hidden rounded-[6px] border border-[var(--vscode-border)] bg-[var(--vscode-sidebar)] p-5 hover:border-[var(--vscode-accent)]/50 transition-colors">
                 {/* Hover Overlay */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-fuchsia-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 ></motion.div>
 
-                <div className="relative z-10">
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="mono-ui text-[11px] uppercase tracking-widest text-[var(--vscode-text-muted)]">Repository</span>
+                    <span className="mono-ui rounded-full border border-[var(--vscode-border)] px-2 py-0.5 text-[10px] text-[var(--vscode-text-muted)]">0{project.id}</span>
+                  </div>
                   {/* Header */}
                   <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                    <h3 className="pr-4 text-[16px] font-semibold leading-snug text-white transition-colors group-hover:text-[#4fc1ff]" style={{ fontFamily: "'Inter', sans-serif" }}>
                       {project.title}
                     </h3>
                     <motion.a
@@ -111,12 +122,20 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-400 mb-4 flex-grow">
+                  <p className="mb-4 flex-grow text-[13px] leading-6 text-[var(--vscode-text-muted)]">
                     {project.description}
                   </p>
 
+                  <div className="mb-5 flex items-center gap-3 text-xs text-gray-500 mono-ui">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/8 px-2 py-1">
+                      <GitBranch className="h-3.5 w-3.5" />
+                      {project.branch}
+                    </span>
+                    <span className="rounded-full border border-white/8 px-2 py-1">clean architecture</span>
+                  </div>
+
                   {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  <div className="mb-5 flex flex-wrap gap-2">
                     {project.tech.map((tech, techIndex) => (
                       <motion.span
                         key={tech}
@@ -124,7 +143,7 @@ export default function ProjectsSection() {
                         whileInView={{ opacity: 1, scale: 1 }}
                         transition={{ delay: index * 0.1 + techIndex * 0.05 }}
                         viewport={{ once: true }}
-                        className="px-3 py-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full text-sm text-blue-300 border border-blue-500/30"
+                        className="mono-ui rounded-[4px] border border-[var(--vscode-border)] bg-[var(--vscode-hover)] px-2 py-0.5 text-[11px] text-[var(--vscode-text-muted)]"
                       >
                         {tech}
                       </motion.span>
@@ -132,9 +151,12 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* Stars */}
-                  <div className="flex items-center gap-2 text-yellow-400">
-                    <Star className="w-4 h-4 fill-yellow-400" />
-                    <span className="text-sm font-semibold">{project.stars}</span>
+                  <div className="mt-auto flex items-center justify-between border-t border-white/8 pt-4 text-yellow-400">
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 fill-yellow-400" />
+                      <span className="text-sm font-semibold">{project.stars}</span>
+                    </div>
+                    <span className="mono-ui text-xs uppercase tracking-[0.22em] text-gray-500">production-minded</span>
                   </div>
                 </div>
               </div>
@@ -148,16 +170,16 @@ export default function ProjectsSection() {
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mt-12"
+          className="mt-8 text-center"
         >
           <motion.button
-            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold text-white shadow-lg"
-            whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(59, 130, 246, 0.6)" }}
-            whileTap={{ scale: 0.95 }}
+            className="rounded-[4px] border border-[var(--vscode-accent)] bg-[var(--vscode-accent)]/10 px-6 py-2 text-[13px] font-semibold text-[var(--vscode-accent)] hover:bg-[var(--vscode-accent)] hover:text-white transition-colors"
+            whileTap={{ scale: 0.97 }}
           >
             View All Projects
           </motion.button>
         </motion.div>
+      </div>
       </div>
     </section>
   );

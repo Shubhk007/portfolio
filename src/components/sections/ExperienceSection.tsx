@@ -49,27 +49,22 @@ const experiences: Experience[] = [
 
 export default function ExperienceSection() {
   return (
-    <section className="min-h-screen px-8 py-16">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* File Tab */}
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-[#569cd6]">📜</span>
-          <h2 className="text-2xl font-mono text-[#4ec9b0]">Experience.json</h2>
-        </div>
-
-        <div className="mb-8">
-          <span className="text-[#6a9955] text-sm">
-            // Professional journey - Commits to excellence
-          </span>
+    <section className="flex min-h-[calc(100vh-120px)] flex-col bg-[var(--vscode-editor)]">
+      {/* Breadcrumb */}
+      <div className="flex h-8 shrink-0 items-center border-b border-[var(--vscode-border)] px-4">
+        <span className="mono-ui text-[12px] text-[var(--vscode-text-muted)]">src / career /</span>
+        <span className="mono-ui text-[12px] font-medium text-[var(--vscode-text)]">Experience.json</span>
+      </div>
+      <div className="flex-1 overflow-auto px-4 py-6 sm:px-8">
+      <div className="section-wrap">
+        <div className="section-intro">
+          <span className="eyebrow">Experience</span>
+          <h2 className="text-[28px] font-bold tracking-tight text-white" style={{ fontFamily: "'Inter', sans-serif" }}>Career Timeline</h2>
+          <p className="mt-1 text-[13px] leading-6 text-[var(--vscode-text-muted)]">A delivery record shaped by systems thinking.</p>
         </div>
 
         {/* Git Log Style Timeline */}
-        <div className="bg-[#1e1e1e] border border-[#3e3e42] rounded-lg p-8">
+        <div className="editor-surface overflow-hidden rounded-[6px]">
           <div className="flex items-center gap-2 mb-6">
             <GitBranch size={20} className="text-[#4ec9b0]" />
             <span className="font-mono text-[#cccccc]">git log --all --oneline</span>
@@ -89,7 +84,7 @@ export default function ExperienceSection() {
                   <div className="w-4 h-4 rounded-full bg-[#4ec9b0] border-2 border-[#1e1e1e]" />
                 </div>
 
-                <div className="bg-[#2d2d2d] border border-[#3e3e42] rounded-lg p-5 hover:border-[#007acc] transition-colors">
+                <div className="card-surface rounded-[6px] border border-[var(--vscode-border)] p-5 transition-colors hover:border-[var(--vscode-accent)]/50">
                   {/* Commit Header */}
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2">
@@ -136,7 +131,7 @@ export default function ExperienceSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="mt-8 p-4 bg-[#2d2d2d] border border-[#3e3e42] rounded-lg"
+            className="card-surface mt-6 rounded-[6px] border border-[var(--vscode-border)] p-4"
           >
             <div className="flex items-center gap-2 mb-3">
               <GitMerge size={16} className="text-[#4ec9b0]" />
@@ -162,7 +157,8 @@ export default function ExperienceSection() {
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
+      </div>
     </section>
   );
 }

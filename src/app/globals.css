@@ -1,17 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
   /* VS Code Dark Theme Colors */
-  --vscode-bg: #1e1e1e;
-  --vscode-sidebar: #252526;
-  --vscode-editor: #1e1e1e;
-  --vscode-tabs: #2d2d2d;
-  --vscode-border: #3e3e42;
+  --vscode-bg: #0d1117;
+  --vscode-sidebar: #161b22;
+  --vscode-editor: #0d1117;
+  --vscode-tabs: #1c2128;
+  --vscode-border: #30363d;
+  --vscode-activity: #010409;
   --vscode-accent: #007acc;
-  --vscode-hover: #2a2d2e;
+  --vscode-hover: #1c2128;
   --vscode-text: #d4d4d4;
-  --vscode-text-muted: #858585;
+  --vscode-text-muted: #7d8590;
   --vscode-green: #4ec9b0;
   --vscode-blue: #569cd6;
   --vscode-purple: #c586c0;
@@ -26,7 +27,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'JetBrains Mono', monospace;
+  --font-display: 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -39,7 +41,11 @@
 body {
   background: var(--vscode-bg);
   color: var(--vscode-text);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
@@ -80,6 +86,160 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.app-frame {
+  background: var(--vscode-bg);
+  border: 1px solid var(--vscode-border);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 0.5px rgba(255, 255, 255, 0.05) inset;
+}
+
+.editor-surface {
+  background: var(--vscode-editor);
+  border: 1px solid var(--vscode-border);
+}
+
+.workspace-surface {
+  background: var(--vscode-sidebar);
+  border: 1px solid var(--vscode-border);
+}
+
+.section-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(86, 156, 214, 0.3);
+  background: rgba(20, 30, 40, 0.58);
+  color: #9cdcfe;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.section-subtitle {
+  max-width: 720px;
+  color: var(--vscode-text-muted);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.mono-ui {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-ligatures: none;
+  letter-spacing: -0.01em;
+}
+
+.card-surface {
+  background: var(--vscode-sidebar);
+  border: 1px solid var(--vscode-border);
+}
+
+/* VS Code UI Elements */
+.activity-bar {
+  background: var(--vscode-activity);
+  border-right: 1px solid var(--vscode-border);
+}
+
+.vscode-sidebar {
+  background: var(--vscode-sidebar);
+  border-right: 1px solid var(--vscode-border);
+}
+
+.editor-group {
+  background: var(--vscode-editor);
+}
+
+.editor-tab {
+  background: var(--vscode-tabs);
+  border-right: 1px solid var(--vscode-border);
+  transition: background-color 0.1s ease;
+}
+
+.editor-tab.active {
+  background: var(--vscode-editor);
+  border-bottom: 2px solid var(--vscode-accent);
+}
+
+.editor-tab:hover:not(.active) {
+  background: var(--vscode-hover);
+}
+
+.status-bar {
+  background: var(--vscode-activity);
+  border-top: 1px solid var(--vscode-border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.terminal-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.scanline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.025), transparent);
+  background-size: 100% 6px;
+  opacity: 0.35;
+}
+
+.code-accent {
+  position: relative;
+}
+
+.code-accent::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  height: 0.45em;
+  background: linear-gradient(90deg, rgba(0,122,204,0.4), rgba(78,201,176,0.2));
+  filter: blur(6px);
+  z-index: -1;
+}
+
+/* Better text rendering */
+.sharp-text {
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga" 0;
+}
+
+/* VSCode icon colors */
+.icon-file { color: #7d8590; }
+.icon-folder { color: #8b949e; }
+.icon-active { color: var(--vscode-accent); }
+
 /* Glow effects */
 .glow-blue {
   box-shadow: 0 0 20px rgba(0, 122, 204, 0.3);
@@ -115,4 +275,53 @@ body {
     transparent 100%
   );
   background-size: 1000px 100%;
+}
+
+/* Grid dot pattern for section backgrounds */
+.bg-grid-pattern {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Floating glow orb pulse */
+@keyframes float-pulse {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.18; }
+  33% { transform: translate(40px, -30px) scale(1.08); opacity: 0.25; }
+  66% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.15; }
+}
+
+.float-orb {
+  animation: float-pulse 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Smooth fade-in for section content */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 0.6s ease forwards;
+}
+
+/* Scrollbar thin on mobile */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+}
+
+/* Prevent horizontal overflow on mobile */
+html, body { overflow-x: hidden; }
+
+/* Mobile tap highlight color */
+* { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 768px) {
+  .app-frame {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

@@ -3,6 +3,12 @@
 import { motion } from 'framer-motion';
 
 export default function AboutSection() {
+  const cards = [
+    { icon: '01', title: 'Expertise', desc: 'Backend engineering with distributed systems, APIs, observability, and reliable service design.', accent: '#4ec9b0' },
+    { icon: '02', title: 'Tech Stack', desc: 'Java, Python, Spring Boot, Docker, Kubernetes, Kafka, PostgreSQL, and cloud platforms.', accent: '#569cd6' },
+    { icon: '03', title: 'Approach', desc: 'Thoughtful architecture, strong delivery discipline, and interfaces that feel polished rather than improvised.', accent: '#ce9178' },
+  ];
+
   const codeContent = `const developer = {
     name: "Shubham Khare",
     role: "Software Engineer",
@@ -46,79 +52,65 @@ export default developer;`;
   };
 
   return (
-    <section className="min-h-screen px-8 py-16">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* File Tab */}
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-[#569cd6]">📄</span>
-          <h2 className="text-2xl font-mono text-[#4ec9b0]">About.tsx</h2>
-        </div>
+    <section className="flex min-h-[calc(100vh-120px)] flex-col bg-[var(--vscode-editor)]">
+      {/* Breadcrumb */}
+      <div className="flex h-8 shrink-0 items-center gap-1 border-b border-[var(--vscode-border)] px-4">
+        <span className="mono-ui text-[12px] text-[var(--vscode-text-muted)]">src / profile /</span>
+        <span className="mono-ui text-[12px] font-medium text-[var(--vscode-text)]">about.ts</span>
+      </div>
 
-        {/* Code Editor */}
-        <div className="bg-[#1e1e1e] rounded-lg border border-[#3e3e42] overflow-hidden">
-          <div className="p-8 font-mono text-sm overflow-x-auto">
-            <div className="flex gap-8">
-              {/* Line Numbers */}
-              <div className="text-[#858585] select-none text-right">
+      {/* Editor area */}
+      <div className="flex-1 overflow-auto px-4 py-6 sm:px-8">
+        <div className="section-wrap">
+          {/* Code block */}
+          <div className="overflow-hidden rounded-[6px] border border-[var(--vscode-border)]">
+            <div className="flex items-center gap-2 border-b border-[var(--vscode-border)] bg-[var(--vscode-tabs)] px-3 py-1">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="#007acc"><path d="M14.5 2H7.71l-.85-.85L6.51 1h-5l-.5.5v11l.5.5H7v-1H1.99V6h4.49l.35-.15.86-.86H14v1.5l-.001 4.5H13v1h1.5l.5-.5v-9l-.5-.5z"/></svg>
+              <span className="mono-ui text-[12px] text-[var(--vscode-text)]">about.ts</span>
+            </div>
+            <div className="flex overflow-auto">
+              {/* Line numbers */}
+              <div className="select-none bg-[var(--vscode-editor)] px-3 py-4 text-right">
                 {codeContent.split('\n').map((_, i) => (
-                  <div key={i}>{i + 1}</div>
+                  <div key={i} className="mono-ui h-5 text-[12px] leading-5 text-[#495162]">{i + 1}</div>
                 ))}
               </div>
-
               {/* Code */}
-              <div className="flex-1">
+              <div className="flex-1 overflow-x-auto px-3 py-4">
                 <pre
-                  className="text-[#d4d4d4]"
-                  dangerouslySetInnerHTML={{
-                    __html: highlightSyntax(codeContent),
-                  }}
+                  className="mono-ui text-[13px] leading-5 text-[#d4d4d4]"
+                  dangerouslySetInnerHTML={{ __html: highlightSyntax(codeContent) }}
                 />
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Info Cards */}
-        <div className="grid md:grid-cols-3 gap-6 mt-8">
-          {[
-            { icon: '🎯', title: 'Expertise', desc: 'Backend Engineering with focus on distributed systems and cloud-native applications', gradient: 'from-[#4ec9b0] to-[#007acc]' },
-            { icon: '💻', title: 'Tech Stack', desc: 'Java, Python, Spring Boot, Microservices, Docker, Kubernetes, GCP', gradient: 'from-[#569cd6] to-[#c586c0]' },
-            { icon: '🚀', title: 'Passion', desc: 'Building scalable, reliable systems that solve real-world problems', gradient: 'from-[#dcdcaa] to-[#ce9178]' },
-          ].map((card, index) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + index * 0.1 }}
-              whileHover={{ y: -8, boxShadow: '0 20px 40px rgba(0, 122, 204, 0.2)' }}
-              className="bg-gradient-to-br from-[#2d2d2d] to-[#1e1e1e] border border-[#3e3e42] rounded-lg p-6 relative overflow-hidden group"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-300" style={{
-                backgroundImage: `linear-gradient(135deg, ${card.gradient.split(' ')[0].replace('from-', '')}, ${card.gradient.split(' ')[1].replace('to-', '')})`
-              }} />
-              <div className="relative z-10">
-                <motion.div 
-                  className="text-4xl mb-3"
-                  whileHover={{ scale: 1.2, rotate: 10 }}
-                >
-                  {card.icon}
-                </motion.div>
-                <h3 className={`font-mono text-lg mb-2 bg-gradient-to-r ${card.gradient} bg-clip-text text-transparent font-bold`}>
-                  {card.title}
-                </h3>
-                <p className="text-[#cccccc] text-sm leading-relaxed">
-                  {card.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+          {/* Info cards */}
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
+            {cards.map((card, index) => (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + index * 0.1 }}
+                whileHover={{ y: -4, boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}
+                className="card-surface group relative overflow-hidden rounded-[6px] border border-[var(--vscode-border)] p-5"
+              >
+                <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: `linear-gradient(135deg, ${card.accent}20, transparent 55%)` }} />
+                <div className="relative z-10">
+                  <div className="mono-ui mb-3 text-[11px] uppercase tracking-widest" style={{ color: card.accent }}>{card.icon}</div>
+                  <h3 className="mb-2 text-[15px] font-semibold text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+                    {card.title}
+                  </h3>
+                  <p className="text-[13px] leading-6 text-[var(--vscode-text-muted)]">
+                    {card.desc}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
