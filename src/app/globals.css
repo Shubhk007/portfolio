@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* VS Code Dark Theme Colors */
+  --vscode-bg: #1e1e1e;
+  --vscode-sidebar: #252526;
+  --vscode-editor: #1e1e1e;
+  --vscode-tabs: #2d2d2d;
+  --vscode-border: #3e3e42;
+  --vscode-accent: #007acc;
+  --vscode-hover: #2a2d2e;
+  --vscode-text: #d4d4d4;
+  --vscode-text-muted: #858585;
+  --vscode-green: #4ec9b0;
+  --vscode-blue: #569cd6;
+  --vscode-purple: #c586c0;
+  --vscode-orange: #ce9178;
+  --vscode-yellow: #dcdcaa;
+  --vscode-red: #f48771;
+  
+  --background: var(--vscode-bg);
+  --foreground: var(--vscode-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--vscode-bg);
+  color: var(--vscode-text);
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vscode-sidebar);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vscode-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+/* Smooth animations */
+* {
+  transition: background-color 0.2s ease;
+}
+
+/* Selection colors */
+::selection {
+  background: var(--vscode-accent);
+  color: white;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(45, 45, 45, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 122, 204, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(78, 201, 176, 0.3);
+}
+
+/* Animated gradient background */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  animation: shimmer 3s infinite;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 122, 204, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
